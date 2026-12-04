@@ -1,10 +1,13 @@
+tap "aayushprime/instello"
+tap "browseros-ai/tap"
 tap "derailed/k9s", trusted: true
-tap "infisical/get-cli"
+tap "getgantry/tap"
+tap "infisical/get-cli", trusted: { formulae: ["infisical"] }
 tap "jurplel/tap", trusted: { casks: ["instant-space-switcher"] }
 tap "lihaoyun6/tap", trusted: true
 tap "oven-sh/bun", trusted: true
 tap "pear-devs/pear", trusted: true
-tap "surajmazar/tap", "https://github.com/SurajMazar/homebrew-tap"
+tap "surajmazar/tap", "https://github.com/SurajMazar/homebrew-tap", trusted: { casks: ["trove"] }
 tap "sw33tlie/macshot", trusted: true
 tap "valkyrie00/bbrew", "https://github.com/Valkyrie00/homebrew-bbrew", trusted: true
 tap "xykong/tap"
@@ -38,6 +41,8 @@ brew "fzf"
 brew "gh"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Git extension for versioning large files
+brew "git-lfs"
 # Tools and libraries to manipulate images in many formats
 brew "imagemagick-full", link: true
 # Dex to Java decompiler
@@ -56,12 +61,6 @@ brew "neovim"
 brew "node"
 # Manage multiple Node.js versions
 brew "nvm"
-# Create, run, and share large language models (LLMs)
-brew "ollama"
-# AI-powered code review tool with deterministic pipelines and an LLM agent
-brew "open-code-review"
-# Library for weighted finite-state transducers
-brew "openfst"
 # Fast, disk space efficient package manager
 brew "pnpm"
 # PDF rendering library (based on the xpdf-3.0 code base)
@@ -90,20 +89,14 @@ brew "yt-dlp"
 brew "zoxide"
 # Kubernetes CLI To Manage Your Clusters In Style!
 brew "derailed/k9s/k9s", trusted: true
-# The official Infisical CLI
-brew "infisical/get-cli/infisical", trusted: true
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
 # Modern TUI for managing Homebrew packages and casks on macOS and Linux
 brew "valkyrie00/bbrew/bbrew", trusted: true
 # Tools for building Android applications
 cask "android-studio"
-# Terminal interface for Antigravity agents
-cask "antigravity-cli"
-# Desktop password and login vault
+# Open source desktop password manager with encrypted vault and autofilling
 cask "bitwarden"
-# Anthropic's official Claude AI desktop app
-cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
 # OpenAI's coding agent that runs in your terminal
@@ -114,17 +107,21 @@ cask "discord"
 cask "flashspace"
 # Markdown previews in Finder QuickLook with diagrams and math
 cask "xykong/tap/flux-markdown", trusted: true
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# 2D and 3D game engine
+cask "godot"
 # Web browser
 cask "google-chrome"
 # Keyboard customiser
 cask "karabiner-elements"
 # Clipboard manager
 cask "maccy"
-# Native macOS screenshot tool inspired by Flameshot
+# Native screenshot tool inspired by Flameshot
 cask "sw33tlie/macshot/macshot", trusted: true
 # Intercept, modify, replay, save HTTP/S traffic
 cask "mitmproxy"
@@ -132,24 +129,16 @@ cask "mitmproxy"
 cask "obsidian"
 # Replacement for Docker Desktop
 cask "orbstack"
-# LLM server built on MLX
-cask "osaurus"
 # Pear Desktop App
 cask "pear-devs/pear/pear-desktop", trusted: true
 # Utility to uninstall apps and remove leftover files from old/uninstalled apps
 cask "pearcleaner"
 # Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
-# System monitor for the menu bar
-cask "stats"
 # Native database client for many database types
 cask "tablepro"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
-# Open-source BitTorrent client
-cask "transmission"
-# One CLI for GitHub, GitLab, Bitbucket and other Git forges
-cask "surajmazar/tap/trove", trusted: true
 # Multimedia player
 cask "vlc"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
@@ -157,14 +146,13 @@ cask "vorssaint"
 # Gecko based web browser
 cask "zen"
 cargo "maturin"
+uv "claude-swap"
 uv "frida-tools"
 uv "graphifyy"
-uv "hermes-dec"
 uv "objection"
-uv "pre-commit"
 uv "prek"
+uv "ruff"
 uv "ty"
-uv "uv-upx"
 npm "omniroute"
 npm "typescript"
 npm "web-ext"

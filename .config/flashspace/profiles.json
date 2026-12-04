@@ -271,7 +271,7 @@
               "name" : "Rex"
             }
           ],
-          "assignAppShortcut" : "cmd+r",
+          "assignAppShortcut" : "cmd+shift+r",
           "display" : "Built-in Retina Display",
           "id" : "E7A04BE2-AAF7-4D02-8231-0B1E3B9F69F9",
           "name" : "Rex",
