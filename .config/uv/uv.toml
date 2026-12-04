@@ -1,0 +1,9 @@
+[[index]]
+name = "forgejo"
+url = "https://git.hemantapkh.com/api/packages/pypi/pypi/simple/"
+publish-url = "https://git.hemantapkh.com/api/packages/pypi/pypi"
+
+[[index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
+publish-url = "https://upload.pypi.org/legacy/"
