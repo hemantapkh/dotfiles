@@ -9,6 +9,7 @@ alias lzg="lazygit"
 alias lzd="lazydocker"
 alias ls="eza --icons=always"
 alias brewsync='brew bundle dump --force'
+alias pre-commit="prek"
 
 # Kubectl
 alias kns="kubectl ns"
