@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Wake a machine with Wake-on-LAN, then wait until it answers ping.
+
+Usage: wake [MAC] [IP]    (either order)
+Defaults come from WAKE_MAC and WAKE_IP. Anything still missing is asked for.
+Wake-on-LAN is a local broadcast: run it from the same network as the machine.
+"""
+import ipaddress, os, re, socket, subprocess, sys, time
+
+MAC_RE = re.compile(r"([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}")
+WAIT_SECONDS = 180
+
+def is_ip(s):
+    try:
+        return ipaddress.IPv4Address(s) and True
+    except ValueError:
+        return False
+
+def ask(prompt, valid, optional=False):
+    if not sys.stdin.isatty():
+        sys.exit(f"Missing {prompt.split(' (')[0]}. Pass it as an argument or set the env var.")
+    while True:
+        value = input(prompt).strip()
+        if (optional and not value) or valid(value):
+            return value
+        print("  Not valid, try again.")
+
+mac, ip = os.environ.get("WAKE_MAC", ""), os.environ.get("WAKE_IP", "")
+for arg in sys.argv[1:]:
+    if arg in ("-h", "--help"):
+        sys.exit(print(__doc__.strip()) or 0)
+    elif MAC_RE.fullmatch(arg):
+        mac = arg
+    elif is_ip(arg):
+        ip = arg
+    else:
+        sys.exit(f"Not a MAC or IPv4 address: {arg}")
+
+if not MAC_RE.fullmatch(mac):
+    mac = ask("MAC address (e.g. aa:bb:cc:dd:ee:ff): ", MAC_RE.fullmatch)
+if ip and not is_ip(ip):
+    sys.exit(f"WAKE_IP is not a valid IPv4 address: {ip}")
+if not ip:
+    ip = ask("IP address (Enter to skip waiting): ", is_ip, optional=True)
+
+def up():
+    return subprocess.run(["ping", "-c1", "-t2", ip], capture_output=True).returncode == 0
+
+if ip and up():
+    sys.exit(print(f"{ip} is already up.") or 0)
+
+packet = b"\xff" * 6 + bytes.fromhex(re.sub(r"[:-]", "", mac)) * 16
+targets = {"255.255.255.255"}
+if ip:
+    targets.add(str(ipaddress.IPv4Network(f"{ip}/24", strict=False).broadcast_address))
+with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+    for _ in range(3):
+        for target in targets:
+            for port in (9, 7):
+                s.sendto(packet, (target, port))
+        time.sleep(0.5)
+print(f"Magic packet sent to {mac}.")
+
+if not ip:
+    sys.exit(0)
+print(f"Waiting up to {WAIT_SECONDS}s for {ip}...")
+deadline = time.time() + WAIT_SECONDS
+while time.time() < deadline:
+    if up():
+        sys.exit(print(f"{ip} is up.") or 0)
+    time.sleep(5)
+sys.exit(f"{ip} did not answer. Check Wake-on-LAN in the BIOS, or press the power button.")

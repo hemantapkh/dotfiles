@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# killport: kill the process(es) listening on or using a port.
+# Usage: killport <port>
+set -u
+
+[[ $# -eq 1 && $1 =~ ^[0-9]+$ ]] || { echo "Usage: killport <port>" >&2; exit 1; }
+port=$1
+
+pids=$(lsof -ti :"$port" 2>/dev/null || true)
+if [[ -z $pids ]]; then
+    echo "No process is running on port $port"
+    exit 0
+fi
+
+count=$(echo "$pids" | wc -l | tr -d ' ')
+echo "Killing $count process(es) on port $port..."
+# shellcheck disable=SC2086  # one PID per word
+if kill -9 $pids 2>/dev/null; then
+    echo "Successfully killed ✓"
+else
+    echo "Failed to kill" >&2
+    exit 1
+fi

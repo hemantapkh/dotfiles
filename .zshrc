@@ -71,3 +71,14 @@ export NVM_DIR="$HOME/.config/nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 eval "$(atuin init zsh)"
 
+
+# pnpm
+export PNPM_HOME='/Users/hemantapkh/.local/share/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# Personal scripts
+export PATH="$HOME/.scripts:$PATH"
