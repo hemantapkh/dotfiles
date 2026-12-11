@@ -1,7 +1,4 @@
-tap "aayushprime/instello"
-tap "browseros-ai/tap"
 tap "derailed/k9s", trusted: true
-tap "getgantry/tap"
 tap "infisical/get-cli", trusted: { formulae: ["infisical"] }
 tap "jurplel/tap", trusted: { casks: ["instant-space-switcher"] }
 tap "lihaoyun6/tap", trusted: true
@@ -11,12 +8,14 @@ tap "surajmazar/tap", "https://github.com/SurajMazar/homebrew-tap", trusted: { c
 tap "sw33tlie/macshot", trusted: true
 tap "valkyrie00/bbrew", "https://github.com/Valkyrie00/homebrew-bbrew", trusted: true
 tap "xykong/tap"
+# Command-line interface for SQLite
+brew "sqlite"
+# Automate deployment, configuration, and upgrading
+brew "ansible"
 # Plugin manager for zsh, inspired by antigen and antibody
 brew "antidote"
 # Tool for reverse engineering 3rd party, closed, binary Android apps
 brew "apktool"
-# Command-line interface for SQLite
-brew "sqlite"
 # Download with resuming and segmented downloading
 brew "aria2"
 # Improved shell history for zsh, bash, fish and nushell
@@ -43,6 +42,10 @@ brew "gh"
 brew "git-delta"
 # Git extension for versioning large files
 brew "git-lfs"
+# Audit git repos for secrets
+brew "gitleaks"
+# Command-line interface for Hetzner Cloud
+brew "hcloud"
 # Tools and libraries to manipulate images in many formats
 brew "imagemagick-full", link: true
 # Dex to Java decompiler
@@ -67,6 +70,8 @@ brew "pnpm"
 brew "poppler"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Open source continuous file synchronization application
+brew "syncthing", restart_service: :changed
 # Easiest, most secure way to use WireGuard and 2FA
 brew "tailscale"
 # Programmatically correct mistyped console commands
@@ -111,8 +116,6 @@ cask "xykong/tap/flux-markdown", trusted: true
 cask "font-fira-code-nerd-font"
 # Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
 # 2D and 3D game engine
 cask "godot"
 # Web browser
@@ -139,6 +142,8 @@ cask "rectangle"
 cask "tablepro"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
+# Terminal-based web browser
+cask "terminal-browser"
 # Multimedia player
 cask "vlc"
 # Menu bar toolkit with keep-awake, system monitor and volume mixer
@@ -148,11 +153,12 @@ cask "zen"
 cargo "maturin"
 uv "claude-swap"
 uv "frida-tools"
-uv "graphifyy"
 uv "objection"
 uv "prek"
 uv "ruff"
 uv "ty"
+uv "uv-upx"
+npm "@stripe/cli"
 npm "omniroute"
 npm "typescript"
 npm "web-ext"
